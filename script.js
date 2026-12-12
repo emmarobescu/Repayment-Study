@@ -12,6 +12,10 @@ const survey = 'https://docs.google.com/forms/d/e/1FAIpQLSfvq7aS2SVzbccjn3H3e8-E
 
 const money = n => '$' + Math.round(n).toLocaleString('en-US');
 
+const income = 3600;
+const expenses = 2900;
+const availableBudget = income - expenses;
+
 const plans = [
     ['Accelerated', 7],
     ['Standard', 10],
@@ -28,15 +32,15 @@ const plans = [
         monthly,
         total: monthly * n,
         interest: monthly * n - 30000,
-        remaining: 1100 - monthly
+        remaining: availableBudget - monthly
     };
 });
 
 const financial = [
     ['Outstanding balance', '$30,000'],
     ['Fixed interest rate', '6.5%'],
-    ['Monthly take-home', '$3,600'],
-    ['Essential expenses', '$2,500']
+    ['Monthly take-home', money(income)],
+    ['Essential expenses', money(expenses)]
 ];
 
 function show(html, cls = '') {
@@ -157,7 +161,7 @@ function repayment() {
                     ${persuasive ? `
                         <div class="bar"
                             role="img"
-                            aria-label="${money(p.remaining)} remaining on a scale from $600 to $1,100"
+                            aria-label="${money(p.remaining)} remaining on a scale from $0 to ${money(availableBudget)}"
                             style="
                                 height:16px;
                                 min-height:16px;
@@ -170,7 +174,7 @@ function repayment() {
                             <span style="
                                 display:block;
                                 height:100%;
-                                width:${Math.max(0, Math.min(100, (p.remaining - 600) / 500 * 100))}%;
+                                width:${Math.max(0, Math.min(100, p.remaining / availableBudget * 100))}%;
                                 background:${i < 2 ? '#D64545' : '#18734D'};
                                 border-radius:6px;
                             "></span>
@@ -183,8 +187,8 @@ function repayment() {
                             color:#65736e;
                             width:100%;
                         ">
-                            <span>$600</span>
-                            <span>$1,100</span>
+                            <span>$0</span>
+                            <span>${money(availableBudget)}</span>
                         </div>
                     ` : ''}
 
